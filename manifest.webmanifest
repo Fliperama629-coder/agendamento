@@ -1,0 +1,9 @@
+{
+  "name": "Agendamento",
+  "short_name": "Agendamento",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#3D6BFF",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
