@@ -1,11 +1,11 @@
 // Guarda SÓ os arquivos do app (página, código, estilos, ícones) para ele abrir sem internet e poder ser instalado.
 // NUNCA guarda dados: tudo que vem do servidor (outro endereço) passa direto, sem cópia.
 // Versão nova: o app nota que há um arquivo novo esperando e mostra "Versão nova · Atualizar".
-const CAIXA = 'agendamento-arquivos-mx3t1594';
+const CAIXA = 'agendamento-arquivos-mx4756hh';
 
 self.addEventListener('install', (e) => {
   // a página principal já fica guardada na instalação
-  e.waitUntil(caches.open(CAIXA).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icone.svg', './icone-192.png'])));
+  e.waitUntil(caches.open(CAIXA).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icone.svg', './icone-192.png', './termos.html', './privacidade.html'])));
 });
 
 self.addEventListener('activate', (e) => {
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (e) => {
           }
           return resp;
         })
-        .catch(() => (principal ? caches.match('./index.html') : caches.match(r)).then((x) => x || caches.match('./'))),
+        .catch(() => (principal ? caches.match('./index.html') : caches.match(r, { ignoreSearch: true })).then((x) => x || (principal || /\.html$/.test(url.pathname) === false ? caches.match('./') : Response.error()))),
     );
     return;
   }
