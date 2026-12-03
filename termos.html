@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Termos de Uso - Agendamento</title>
+<title>Termos de Uso – Agendamento</title>
 <style>
 :root{--bg:#EDEFF3;--card:#fff;--txt:#1d2230;--mut:#5b6475;--azul:#3D6BFF;--aviso:#fff4d6;--avisotxt:#6b5200;--borda:#d8dce5}
 @media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--txt:#e8ebf2;--mut:#a3abbd;--azul:#8aa6ff;--aviso:#3a3015;--avisotxt:#f1d98a;--borda:#2e3548}}
@@ -18,16 +18,18 @@ ul{padding-left:1.3em}
 .mut{color:var(--mut);font-size:.9em}
 footer{margin-top:2em;padding-top:1em;border-top:1px solid var(--borda);font-size:.95em}
 a{color:var(--azul)}
+.voltar{position:sticky;top:0;display:flex;align-items:center;min-height:48px;margin:-4px 0 8px;padding:0 4px;font-weight:600;text-decoration:none;background:var(--card)}
 </style>
 </head>
 <body>
 <main>
+<a class="voltar" href="./" onclick="if(history.length>1){history.back();return false}">&larr; Voltar ao app</a>
 <p class="aviso">Versão provisória. Este texto ainda pode mudar antes do lançamento oficial.</p>
 <h1>Termos de Uso</h1>
 <p class="mut">Serviço "Agendamento". Última atualização: novembro de 2026.</p>
 
 <h2>1. Quem somos e o que é este serviço</h2>
-<p>O "Agendamento" é um serviço pela internet, oferecido pelo responsável pelo serviço, doravante chamado "plataforma".</p>
+<p>O "Agendamento" é um serviço pela internet, feito para quem atende com hora marcada. Neste texto, "plataforma" é quem mantém o app.</p>
 <p>Ele ajuda quem atende com hora marcada (barbearias, salões, estética, tatuagem, pets, clínicas e outros) a organizar horários, clientes, caixa, equipe e estoque.</p>
 <p>Ao criar uma conta ou usar o serviço, você concorda com estes Termos. Se não concordar, não use o serviço.</p>
 
@@ -43,9 +45,10 @@ a{color:var(--azul)}
 <li>Cadastro de clientes.</li>
 <li>Equipe: os profissionais entram na conta por convite do dono.</li>
 <li>Produtos e estoque.</li>
-<li>Planos de fidelidade.</li>
+<li>Cartão fidelidade: selos que o cliente ganha a cada atendimento.</li>
+<li>Planos e pacotes: o que o cliente paga de uma vez ou todo mês, e usa nos atendimentos.</li>
 </ul>
-<p>Podemos melhorar, mudar ou retirar funções, avisando conforme a seção 14.</p>
+<p>Podemos melhorar, mudar ou retirar funções, avisando conforme a seção 15.</p>
 
 <h2>4. Sua conta</h2>
 <p>Você deve dar informações verdadeiras e mantê-las atualizadas.</p>
@@ -97,20 +100,20 @@ a{color:var(--azul)}
 <h2>12. Privacidade</h2>
 <p>O tratamento de dados segue a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o Marco Civil da Internet (Lei 12.965/2014). Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p>
 
-<h2>12-A. Acesso do suporte aos dados</h2>
+<h2>13. Acesso do suporte aos dados</h2>
 <p>A equipe de suporte da plataforma pode abrir a sua loja dentro do sistema, e só para ajudar você (por exemplo, achar um erro que você relatou). Ela não usa esses dados para mais nada e não os mostra a outras lojas. Cada acesso fica registrado.</p>
 
-<h2>13. Suspensão por descumprimento</h2>
+<h2>14. Suspensão por descumprimento</h2>
 <p>Podemos suspender ou encerrar uma conta que use o serviço de forma ilegal, fraudulenta ou que prejudique outras pessoas ou o sistema. Sempre que possível, avisaremos antes.</p>
 
-<h2>14. Mudanças nestes Termos</h2>
+<h2>15. Mudanças nestes Termos</h2>
 <p>Podemos mudar estes Termos. Avisaremos dentro do app com 15 dias de antecedência.</p>
 <p>Se não concordar com a mudança, você pode cancelar conforme a seção 6.</p>
 
-<h2>15. Contato</h2>
+<h2>16. Contato</h2>
 <p>Dúvidas, pedidos e reclamações: pelo próprio app. Em Configurações você também pode baixar seus dados e pedir a exclusão da conta.</p>
 
-<h2>16. Lei e foro</h2>
+<h2>17. Lei e foro</h2>
 <p>Valem as leis do Brasil. Fica eleito o foro do domicílio do consumidor.</p>
 
 <footer>
