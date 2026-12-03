@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#EDEFF3" />
     <meta name="description" content="Agenda online para quem atende com hora marcada: o cliente marca sozinho pelo link, sem baixar app e sem senha. Teste grátis por 7 dias." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Agendamento online" />
-    <meta property="og:site_name" content="Agendamento online" />
+    <meta property="og:title" content="Agendamento" />
+    <meta property="og:site_name" content="Agendamento" />
     <meta property="og:description" content="Marque seu horário online, rápido e sem ligar." />
     <meta property="og:url" content="https://fliperama629-coder.github.io/agendamento/" />
     <meta property="og:image" content="https://fliperama629-coder.github.io/agendamento/icone-512.png" />
@@ -15,14 +15,49 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Agendamento" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <link id="manifesto" rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icone.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icone-192.png" />
-    <title>Agendamento online</title>
-    <script type="module" crossorigin src="./assets/index-Bk9Riy63.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CKqs45bk.css">
+    <title>Agendamento</title>
+    <style>
+      #carregando { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #EDEFF3; color: #1d2230; font: 18px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; text-align: center; padding: 16px; }
+      #carregando img { width: 72px; height: 72px; }
+      @media (prefers-color-scheme: dark) { #carregando { background: #12151c; color: #e8ebf2; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CySg7w7o.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-DdgHQDso.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-supabase-CQABcLRD.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-icones-DIAf6s-q.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-RKDSVir6.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="carregando">
+        <img src="./icone-192.png" alt="" />
+        <div>Carregando...</div>
+        <noscript>Para usar o Agendamento, ligue o JavaScript do navegador.</noscript>
+      </div>
+    </div>
+    <script>
+      // Página de uma loja: o ícone instalado abre a própria loja (e não a página de venda do sistema)
+      (function () {
+        var m = /^#\/l\/([^\/?#]+)/.exec(location.hash);
+        if (!m) return;
+        var base = new URL('./', location.href).href;
+        fetch('./manifest.webmanifest')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var ini = base + '#/l/' + m[1];
+            j.id = ini;
+            j.start_url = ini;
+            j.scope = base;
+            delete j.shortcuts;
+            j.icons = (j.icons || []).map(function (i) { i.src = new URL(i.src, base).href; return i; });
+            var url = URL.createObjectURL(new Blob([JSON.stringify(j)], { type: 'application/manifest+json' }));
+            document.getElementById('manifesto').setAttribute('href', url);
+          })
+          .catch(function () {});
+      })();
+    </script>
   </body>
 </html>
