@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de Privacidade - Agendamento</title>
+<title>Política de Privacidade – Agendamento</title>
 <style>
 :root{--bg:#EDEFF3;--card:#fff;--txt:#1d2230;--mut:#5b6475;--azul:#3D6BFF;--aviso:#fff4d6;--avisotxt:#6b5200;--borda:#d8dce5}
 @media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--txt:#e8ebf2;--mut:#a3abbd;--azul:#8aa6ff;--aviso:#3a3015;--avisotxt:#f1d98a;--borda:#2e3548}}
@@ -18,10 +18,12 @@ ul{padding-left:1.3em}
 .mut{color:var(--mut);font-size:.9em}
 footer{margin-top:2em;padding-top:1em;border-top:1px solid var(--borda);font-size:.95em}
 a{color:var(--azul)}
+.voltar{position:sticky;top:0;display:flex;align-items:center;min-height:48px;margin:-4px 0 8px;padding:0 4px;font-weight:600;text-decoration:none;background:var(--card)}
 </style>
 </head>
 <body>
 <main>
+<a class="voltar" href="./" onclick="if(history.length>1){history.back();return false}">&larr; Voltar ao app</a>
 <p class="aviso">Versão provisória. Este texto ainda pode mudar antes do lançamento oficial.</p>
 <h1>Política de Privacidade</h1>
 <p class="mut">Serviço "Agendamento". Última atualização: novembro de 2026.</p>
@@ -29,11 +31,11 @@ a{color:var(--azul)}
 <h2>1. Para que serve este texto</h2>
 <p>Aqui explicamos, de forma simples, quais dados usamos, para quê, onde ficam e quais são os seus direitos.</p>
 <p>Seguimos a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) e o Marco Civil da Internet (Lei 12.965/2014).</p>
-<p>O serviço é oferecido pelo responsável pelo serviço, a "plataforma".</p>
+<p>Neste texto, "plataforma" é quem mantém o app Agendamento.</p>
 
 <h2>2. Quem cuida de quais dados</h2>
-<p>Dados do dono e da equipe da loja: a plataforma cuida deles e decide como usá-los para prestar o serviço (controladora).</p>
-<p>Dados dos clientes da loja (nome, telefone, histórico de horários): a loja é a controladora, pois decide por que e como usa. A plataforma é operadora: trata esses dados apenas para prestar o serviço à loja, seguindo as instruções dela.</p>
+<p>Dados do dono e da equipe da loja: a plataforma decide como usar, só para o app funcionar.</p>
+<p>Dados dos clientes da loja: quem decide como usar é a loja. A plataforma só guarda esses dados para a loja e segue o que a loja mandar.</p>
 
 <h2>3. Quais dados coletamos</h2>
 <p>Do dono e da equipe:</p>
@@ -48,11 +50,18 @@ a{color:var(--azul)}
 <ul>
 <li>nome;</li>
 <li>WhatsApp;</li>
-<li>horários marcados;</li>
-<li>atendimentos realizados.</li>
+<li>horários marcados e atendimentos realizados;</li>
+<li>aniversário (se a loja anotar);</li>
+<li>anotações da loja sobre o cliente (campo livre);</li>
+<li>foto do cliente (se a loja colocar);</li>
+<li>nota e comentário da avaliação;</li>
+<li>lista de espera;</li>
+<li>valores que o cliente deve (fiado), plano e selos de fidelidade.</li>
 </ul>
-<p>Dados técnicos mínimos de funcionamento, como registros de acesso. O Marco Civil da Internet exige que esses registros sejam guardados por 6 meses.</p>
-<p>Não coletamos dados sensíveis (como saúde, religião, política ou biometria).</p>
+<p>Dos profissionais: a foto, se for colocada.</p>
+<p>Dados técnicos mínimos de funcionamento: registros de erro e de uso do app, sem nome e sem telefone, e registros de acesso. O Marco Civil da Internet exige guardar os registros de acesso por 6 meses.</p>
+<p>Atenção, lojas: as anotações são um campo livre e as fotos mostram o rosto da pessoa. Por isso, não anote doenças, remédios nem outros dados de saúde, religião ou política, e só coloque foto de quem concordou. Se a loja anotar algo assim (por exemplo, uma alergia), a base legal é o consentimento da pessoa ou a proteção da saúde dela, e a responsabilidade é da loja.</p>
+<p>O app não usa a foto para reconhecer rostos e não pede nenhum dado biométrico.</p>
 
 <h2>4. Para que usamos os dados</h2>
 <ul>
@@ -76,7 +85,9 @@ a{color:var(--azul)}
 
 <h2>7. Com quem os dados são compartilhados</h2>
 <p>Só com quem é necessário para o serviço funcionar: o provedor do banco de dados e do login (Supabase) e o provedor de hospedagem do site e do aplicativo (GitHub). Quando você toca em WhatsApp, Google Maps ou Waze, o app abre esses serviços, que recebem o que você mandar ou o endereço tocado e seguem as regras deles. Eles seguem regras de segurança.</p>
-<p>A busca de endereço usa o OpenStreetMap/Photon e o ViaCEP, que recebem só o que é digitado na busca (e a posição, se você tocar em "Usar minha localização").</p>
+<p>A busca de endereço usa o OpenStreetMap/Photon e o ViaCEP, que recebem só o que é digitado na busca (e a posição, se o dono tocar em "Usar minha localização").</p>
+<p>Na página da loja, quem tem endereço marcado mostra um mapa do OpenStreetMap. Ao abrir a página, o aparelho do cliente conversa com o OpenStreetMap e ele pode ver o endereço IP do aparelho.</p>
+<p>Ao tocar em WhatsApp, o cliente sai do app e passa a seguir as regras do WhatsApp (wa.me).</p>
 <p>Também podemos compartilhar dados se a lei ou uma ordem de autoridade exigir.</p>
 <p>Dentro de uma loja, a equipe vê os dados conforme as permissões que o dono der.</p>
 <p>Suporte: a equipe de suporte da plataforma pode abrir a sua loja dentro do sistema, e só para ajudar você (por exemplo, achar um erro que você relatou). Esse acesso não serve para mais nada, não é usado para propaganda e fica registrado.</p>
@@ -89,7 +100,7 @@ a{color:var(--azul)}
 <h2>9. Por quanto tempo guardamos</h2>
 <p>Enquanto a conta existir e for necessário para o serviço.</p>
 <p>Se a loja for suspensa, os dados não são apagados. A exclusão definitiva ocorre depois de 90 dias da suspensão ou do cancelamento, ou antes, a pedido.</p>
-<p>Registros de acesso: 6 meses. Alguns dados podem ficar guardados por mais tempo se a lei exigir.</p>
+<p>Registros de erro e de uso do app: 90 dias. Registros de acesso: 6 meses. Alguns dados podem ficar guardados por mais tempo se a lei exigir.</p>
 
 <h2>10. Seus direitos (LGPD, art. 18)</h2>
 <p>Você pode pedir:</p>
