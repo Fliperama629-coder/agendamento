@@ -1,7 +1,7 @@
 // Guarda SÓ os arquivos do app (página, código, estilos, ícones) para ele abrir sem internet e poder ser instalado.
 // NUNCA guarda dados: tudo que vem do servidor (outro endereço) passa direto, sem cópia.
 // Versão nova: o app nota que há um arquivo novo esperando e mostra "Versão nova · Atualizar".
-const CAIXA = 'agendamento-arquivos-mx6rvujw';
+const CAIXA = 'agendamento-arquivos-mx6si83b';
 
 self.addEventListener('install', (e) => {
   // a página principal já fica guardada na instalação
