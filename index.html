@@ -3,6 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <script>
+      // Celular de tela bem estreita (menos de 360 px): mostra a MESMA tela dos celulares maiores, só que reduzida por
+      // igual (ideia do dono, 2.5), em vez de apertar e esconder coisas. Refaz ao virar o aparelho.
+      (function () {
+        var meta = document.querySelector('meta[name=viewport]');
+        var normal = meta.getAttribute('content');
+        var LARGURA = 360;
+        function ajustar() {
+          var vv = window.visualViewport;
+          var largura = window.innerWidth * (vv ? vv.scale : 1);
+          if (!largura) return;
+          // escala dita com todas as letras (sem ela, nem todo navegador encolhe a tela para caber)
+          var escala = Math.floor((largura / LARGURA) * 1000) / 1000;
+          var quer = largura < LARGURA - 1 ? 'width=' + LARGURA + ', initial-scale=' + escala + ', viewport-fit=cover, interactive-widget=resizes-content' : normal;
+          if (meta.getAttribute('content') !== quer) meta.setAttribute('content', quer);
+        }
+        ajustar();
+        window.addEventListener('orientationchange', function () { meta.setAttribute('content', normal); setTimeout(ajustar, 300); });
+      })();
+    </script>
     <meta name="theme-color" content="#EDEFF3" />
     <meta name="description" content="Agenda online para quem atende com hora marcada: o cliente marca sozinho pelo link, sem baixar app e sem senha. Teste grátis por 7 dias." />
     <meta property="og:type" content="website" />
@@ -15,7 +35,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Agendamento" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link id="manifesto" rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://qsrjbvpjlmmjuxjvxore.supabase.co" crossorigin />
+    <link id="manifesto"rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icone.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icone-192.png" />
     <title>Agendamento</title>
@@ -24,11 +45,11 @@
       #carregando img { width: 72px; height: 72px; }
       @media (prefers-color-scheme: dark) { #carregando { background: #12151c; color: #e8ebf2; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-CySg7w7o.js"></script>
+    <script type="module" crossorigin src="./assets/index-B0VO8Ub3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-DdgHQDso.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-supabase-CQABcLRD.js">
-    <link rel="modulepreload" crossorigin href="./assets/vendor-icones-DIAf6s-q.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-RKDSVir6.css">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-icones-DhJYrmGk.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DBy_zz6v.css">
   </head>
   <body>
     <div id="root">
