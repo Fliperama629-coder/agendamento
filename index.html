@@ -21,7 +21,10 @@
           if (!largura) return;
           var emPe = altura > largura;
           // escala dita com todas as letras (sem ela, nem todo navegador encolhe a tela para caber)
-          var escala = Math.min(1, largura / LARGURA, emPe && altura ? altura / ALTURA : 1);
+          // 3.0 tentou também reduzir em celular BAIXO (ALTURA): no Android a altura ainda não está pronta quando esta
+          // linha roda e o app encolhia em celular normal (print dele 06/12). Desligado: só a largura vale.
+          var escala = Math.min(1, largura / LARGURA);
+          void emPe; void ALTURA;
           escala = Math.floor(escala * 1000) / 1000;
           var quer = escala < 0.997 ? 'width=' + Math.round(largura / escala) + ', initial-scale=' + escala + ', viewport-fit=cover, interactive-widget=resizes-content' : normal;
           if (meta.getAttribute('content') !== quer) meta.setAttribute('content', quer);
@@ -52,7 +55,7 @@
       #carregando img { width: 72px; height: 72px; }
       @media (prefers-color-scheme: dark) { #carregando { background: #12151c; color: #e8ebf2; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-Bf3sa7kQ.js"></script>
+    <script type="module" crossorigin src="./assets/index-DHH4Dd5v.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-C27Ad34O.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-supabase-CQABcLRD.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-icones-B_d8VlGb.js">
