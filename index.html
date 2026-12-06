@@ -14,19 +14,14 @@
         // como se o aparelho tivesse esta altura. Medido só ao abrir/virar (o teclado aberto não conta). Deitado não.
         var ALTURA = 600;
         function ajustar() {
-          var vv = window.visualViewport;
-          var k = vv ? vv.scale : 1;
-          var largura = window.innerWidth * k;
-          var altura = window.innerHeight * k;
+          // 3.3: mede pela largura da TELA do aparelho (screen), que já está certa ao abrir. A largura da janela
+          // (innerWidth) às vezes vem errada nesse instante no Android, e o app abria minúsculo no celular dele
+          // (prints dele 06/12, 3.0 a 3.2). Em celular de 360 ou mais nada muda; e nunca reduz mais que 15%.
+          var largura = screen.width || 0;
           if (!largura) return;
-          var emPe = altura > largura;
-          // escala dita com todas as letras (sem ela, nem todo navegador encolhe a tela para caber)
-          // 3.0 tentou também reduzir em celular BAIXO (ALTURA): no Android a altura ainda não está pronta quando esta
-          // linha roda e o app encolhia em celular normal (print dele 06/12). Desligado: só a largura vale.
-          var escala = Math.min(1, largura / LARGURA);
-          void emPe; void ALTURA;
-          escala = Math.floor(escala * 1000) / 1000;
-          var quer = escala < 0.997 ? 'width=' + Math.round(largura / escala) + ', initial-scale=' + escala + ', viewport-fit=cover, interactive-widget=resizes-content' : normal;
+          void ALTURA;
+          var escala = Math.floor(Math.min(1, largura / LARGURA) * 1000) / 1000;
+          var quer = largura < LARGURA - 1 && escala >= 0.85 ? 'width=' + LARGURA + ', initial-scale=' + escala + ', viewport-fit=cover, interactive-widget=resizes-content' : normal;
           if (meta.getAttribute('content') !== quer) meta.setAttribute('content', quer);
         }
         ajustar();
@@ -55,11 +50,11 @@
       #carregando img { width: 72px; height: 72px; }
       @media (prefers-color-scheme: dark) { #carregando { background: #12151c; color: #e8ebf2; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-BJBx6cGz.js"></script>
+    <script type="module" crossorigin src="./assets/index-BjZ6tpTs.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-kLJUulam.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-supabase-CQABcLRD.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-icones-Yb6sf8q6.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BeMNLPTi.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-UbLgwBLz.css">
   </head>
   <body>
     <div id="root">
