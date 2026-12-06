@@ -10,13 +10,20 @@
         var meta = document.querySelector('meta[name=viewport]');
         var normal = meta.getAttribute('content');
         var LARGURA = 360;
+        // celular BAIXO em pé (pedido dele 06/12): abaixo desta altura útil, também reduz a tela inteira por igual,
+        // como se o aparelho tivesse esta altura. Medido só ao abrir/virar (o teclado aberto não conta). Deitado não.
+        var ALTURA = 600;
         function ajustar() {
           var vv = window.visualViewport;
-          var largura = window.innerWidth * (vv ? vv.scale : 1);
+          var k = vv ? vv.scale : 1;
+          var largura = window.innerWidth * k;
+          var altura = window.innerHeight * k;
           if (!largura) return;
+          var emPe = altura > largura;
           // escala dita com todas as letras (sem ela, nem todo navegador encolhe a tela para caber)
-          var escala = Math.floor((largura / LARGURA) * 1000) / 1000;
-          var quer = largura < LARGURA - 1 ? 'width=' + LARGURA + ', initial-scale=' + escala + ', viewport-fit=cover, interactive-widget=resizes-content' : normal;
+          var escala = Math.min(1, largura / LARGURA, emPe && altura ? altura / ALTURA : 1);
+          escala = Math.floor(escala * 1000) / 1000;
+          var quer = escala < 0.997 ? 'width=' + Math.round(largura / escala) + ', initial-scale=' + escala + ', viewport-fit=cover, interactive-widget=resizes-content' : normal;
           if (meta.getAttribute('content') !== quer) meta.setAttribute('content', quer);
         }
         ajustar();
@@ -45,11 +52,11 @@
       #carregando img { width: 72px; height: 72px; }
       @media (prefers-color-scheme: dark) { #carregando { background: #12151c; color: #e8ebf2; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-BLQelq_6.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bf3sa7kQ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-C27Ad34O.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-supabase-CQABcLRD.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-icones-B_d8VlGb.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BCBlh9Sr.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CUyqXlyC.css">
   </head>
   <body>
     <div id="root">
