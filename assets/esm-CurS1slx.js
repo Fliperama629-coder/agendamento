@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-B0t3H6oy.js","./index-BQ4fm1i3.js","./vendor-react-kLJUulam.js","./vendor-supabase-CQABcLRD.js","./vendor-icones-Caeg3Mb7.js","./index-BdRi-iUM.css"])))=>i.map(i=>d[i]);
+import{c3 as e,ax as o}from"./index-BQ4fm1i3.js";import"./vendor-react-kLJUulam.js";import"./vendor-supabase-CQABcLRD.js";import"./vendor-icones-Caeg3Mb7.js";const s=e("Browser",{web:()=>o(()=>import("./web-B0t3H6oy.js"),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url).then(r=>new r.BrowserWeb)});export{s as Browser};
