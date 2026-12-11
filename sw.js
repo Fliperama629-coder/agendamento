@@ -1,7 +1,7 @@
 // Guarda SÓ os arquivos do app (página, código, estilos, ícones, fotos do exemplo) para ele abrir sem internet e poder ser instalado.
 // NUNCA guarda dados: tudo que vem do servidor (outro endereço) passa direto, sem cópia.
 // Versão nova: o app nota que há um arquivo novo esperando e mostra "Versão nova · Atualizar".
-const CAIXA = 'agendamento-arquivos-mxik5utx';
+const CAIXA = 'agendamento-arquivos-mxikjzxu';
 const PRAZO_REDE = 3000; // com sinal fraco, depois de 3 s abre a cópia guardada (e atualiza por trás)
 
 const BASICOS = ['./', './index.html', './manifest.webmanifest', './icone.svg', './icone-192.png', './icone-512.png', './icone-mascara-512.png', './termos.html', './privacidade.html'];
