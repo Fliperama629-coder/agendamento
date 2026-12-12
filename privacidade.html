@@ -23,7 +23,7 @@ a{color:var(--azul)}
 </head>
 <body>
 <main>
-<a class="voltar" href="./" onclick="if(history.length>1){history.back();return false}">&larr; Voltar ao app</a>
+<a class="voltar" href="./" onclick="try{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){history.back();return false}}catch(e){}">&larr; Voltar ao app</a>
 <p class="aviso">Versão provisória. Este texto ainda pode mudar antes do lançamento oficial.</p>
 <h1>Política de Privacidade</h1>
 <p class="mut">Serviço "Agendamento". Última atualização: novembro de 2026.</p>
